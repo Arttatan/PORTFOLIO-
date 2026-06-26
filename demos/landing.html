@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Посадочная страница — демо · Артём Татанов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/site.css" />
+  <link rel="stylesheet" href="../css/demo.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='42' fill='%23c2410c'/></svg>" />
+  <style>
+    /* Hero посадочной */
+    .lp-hero { position: relative; overflow: hidden; background: linear-gradient(135deg, #f4e3d7 0%, #f6f3ee 60%); }
+    .lp-hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: var(--space-5); align-items: center; padding-block: var(--space-7); }
+    @media (max-width: 880px) { .lp-hero .wrap { grid-template-columns: 1fr; padding-block: var(--space-5); } }
+    .lp-hero h1 { font-size: var(--step-5); line-height: .95; letter-spacing: -0.03em; }
+    .lp-hero h1 em { color: var(--accent); }
+    .lp-hero .sub { max-width: 42ch; margin-top: var(--space-3); }
+    .lp-hero .actions { display: flex; gap: var(--space-2); margin-top: var(--space-4); flex-wrap: wrap; }
+    .hero-art { aspect-ratio: 4/5; border-radius: var(--radius-lg); background: radial-gradient(120% 90% at 50% 12%, #efe2d2, #d8c8b3); display: grid; place-items: center; box-shadow: var(--shadow-lg); position: relative; }
+    .hero-art svg { width: 58%; filter: drop-shadow(0 30px 34px rgba(70,50,30,.3)); animation: float 6s ease-in-out infinite; }
+    .hero-art .ring { position: absolute; inset: 22px; border: 1px solid rgba(20,17,15,.12); border-radius: calc(var(--radius-lg) - 8px); }
+    @keyframes float { 50% { transform: translateY(-12px); } }
+    @media (prefers-reduced-motion: reduce){ .hero-art svg { animation: none; } }
+
+    .blob { position: absolute; border-radius: 50%; filter: blur(40px); opacity: .5; }
+
+    /* Логобар */
+    .logobar { border-block: 1px solid var(--line); }
+    .logobar .wrap { display: flex; justify-content: space-between; gap: var(--space-4); padding-block: var(--space-3); flex-wrap: wrap; }
+    .logobar span { font-family: var(--font-display); font-style: italic; color: var(--ink-faint); }
+
+    /* Фичи */
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+    @media (max-width: 760px){ .features { grid-template-columns: 1fr; } }
+    .feature { padding: var(--space-4); background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--radius); transition: transform .4s var(--ease), box-shadow .4s var(--ease); }
+    .feature:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .feature .ic { width: 46px; height: 46px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-size: var(--step-1); margin-bottom: var(--space-2); }
+
+    /* Сплит-блок */
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); align-items: center; }
+    @media (max-width: 860px){ .split { grid-template-columns: 1fr; } }
+    .split-art { aspect-ratio: 5/4; border-radius: var(--radius-lg); background: linear-gradient(135deg,#2b2622,#14110f); display: grid; place-items: center; }
+    .split-art svg { width: 46%; filter: drop-shadow(0 24px 30px rgba(0,0,0,.4)); }
+
+    /* Bestsellers */
+    .best { display: grid; grid-template-columns: repeat(3,1fr); gap: var(--space-3); }
+    @media (max-width: 760px){ .best { grid-template-columns: 1fr 1fr; } }
+    .best .card { cursor: pointer; }
+    .best .shot { aspect-ratio: 4/5; border-radius: var(--radius); display: grid; place-items: center; background: radial-gradient(120% 90% at 50% 15%, #f3e9dd, #e3d5c2); overflow: hidden; }
+    .best .shot svg { width: 50%; transition: transform .5s var(--ease); }
+    .best .card:hover .shot svg { transform: translateY(-8px) scale(1.04); }
+    .best .b { padding-top: var(--space-2); display: flex; justify-content: space-between; align-items: baseline; }
+    .best .b .nm { font-family: var(--font-display); }
+
+    /* Цитата */
+    .quote { text-align: center; }
+    .quote blockquote { font-family: var(--font-display); font-size: var(--step-3); line-height: 1.2; max-width: 22ch; margin: 0 auto; letter-spacing: -0.02em; }
+    .quote .who { margin-top: var(--space-3); color: var(--ink-faint); font-size: var(--step--1); letter-spacing: .05em; }
+
+    /* Newsletter */
+    .news { background: var(--ink); color: var(--paper); border-radius: var(--radius-lg); padding: var(--space-6); text-align: center; }
+    .news h2 { color: #fff; }
+    .news form { display: flex; gap: 10px; max-width: 440px; margin: var(--space-4) auto 0; }
+    .news .input { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.2); color: #fff; }
+    .news .input::placeholder { color: rgba(255,255,255,.5); }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <div class="wrap"><a href="../index.html">← К портфолио</a><span class="label">Демо · Посадочная страница</span></div>
+  </div>
+
+  <header class="shop-head" style="position:sticky;top:52px;z-index:40;background:color-mix(in srgb,var(--paper) 85%,transparent);backdrop-filter:blur(8px)">
+    <div class="wrap shop-nav">
+      <a class="shop-logo" href="#">MAISON&nbsp;ODE</a>
+      <nav class="shop-menu"><a href="catalog.html">Каталог</a><a href="#">Парфюм</a><a href="#">Истории</a><a href="#">О бренде</a></nav>
+      <div class="shop-icons"><span>Поиск</span><span class="bag">Корзина<span class="count">0</span></span></div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="lp-hero">
+    <span class="blob" style="width:340px;height:340px;background:#c2410c;top:-80px;right:10%"></span>
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">Новая коллекция · SS26</p>
+        <h1 style="margin-top:var(--space-3)">Тихая роскошь <em>повседневного</em>.</h1>
+        <p class="lead sub">Парфюм, который не кричит. Тёплый янтарь, нероли и кедр — для тех, кто выбирает чувство, а не этикетку.</p>
+        <div class="actions">
+          <a class="btn btn--accent" href="product.html">Купить Ode No.6 <span class="arrow">→</span></a>
+          <a class="btn btn--ghost" href="catalog.html">Вся коллекция</a>
+        </div>
+        <div class="hero-meta" style="margin-top:var(--space-5)">
+          <div><span class="num">4.9★</span><span class="lbl">218 отзывов</span></div>
+          <div><span class="num">8–10ч</span><span class="lbl">стойкость</span></div>
+          <div><span class="num">100%</span><span class="lbl">vegan formula</span></div>
+        </div>
+      </div>
+      <div class="hero-art reveal">
+        <span class="ring"></span>
+        <svg viewBox="0 0 200 260"><rect x="84" y="4" width="32" height="28" rx="4" fill="#cdbfa9"/><rect x="90" y="30" width="20" height="20" fill="#cdbfa9" opacity=".85"/><rect x="40" y="48" width="120" height="206" rx="24" fill="#e7dbcb"/><rect x="40" y="48" width="120" height="206" rx="24" fill="url(#hg)"/><rect x="62" y="150" width="76" height="74" rx="8" fill="#fff" opacity=".85"/><text x="100" y="182" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#14110f">ODE</text><text x="100" y="204" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" letter-spacing="3" fill="#5c554f">N°6</text><defs><linearGradient id="hg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".4"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".14"/></linearGradient></defs></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Логобар -->
+  <div class="logobar"><div class="wrap"><span>Vogue</span><span>GQ</span><span>Esquire</span><span>Harper's</span><span>Elle</span></div></div>
+
+  <!-- Фичи -->
+  <section class="section"><div class="wrap">
+    <div class="section-head reveal"><h2>Почему Ode</h2><p class="muted">Меньше шума, больше смысла. Каждый флакон — про сдержанность и качество.</p></div>
+    <div class="features">
+      <div class="feature reveal"><div class="ic">✦</div><h3>Чистая формула</h3><p class="muted">Vegan, без красителей и лишней химии. Только то, что нужно для звучания.</p></div>
+      <div class="feature reveal"><div class="ic">◷</div><h3>Стойкость 8–10 часов</h3><p class="muted">Раскрывается слоями в течение дня — от свежего старта до тёплой базы.</p></div>
+      <div class="feature reveal"><div class="ic">♺</div><h3>Перезаправляемый флакон</h3><p class="muted">Покупаете рефилл — флакон остаётся с вами. Меньше отходов, та же красота.</p></div>
+    </div>
+  </div></section>
+
+  <!-- Сплит -->
+  <section class="section" style="background:var(--paper-2);border-block:1px solid var(--line)"><div class="wrap split">
+    <div class="split-art reveal"><svg viewBox="0 0 200 260"><rect x="84" y="4" width="32" height="28" rx="4" fill="#0f0d0b"/><rect x="40" y="48" width="120" height="206" rx="24" fill="#2b2622"/><rect x="62" y="150" width="76" height="74" rx="8" fill="#fff" opacity=".9"/><text x="100" y="190" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="#14110f">OUD</text></svg></div>
+    <div class="reveal">
+      <p class="eyebrow">История аромата</p>
+      <h2 style="margin-top:var(--space-3)">Создано парфюмером с юга Франции</h2>
+      <p class="muted" style="margin-top:var(--space-3)">Мы начали с одной идеи: аромат должен быть как любимый свитер — тёплым, своим, без претензии. Каждая партия делается малыми тиражами в Грассе.</p>
+      <a class="btn" href="#" style="margin-top:var(--space-4)">Читать историю <span class="arrow">→</span></a>
+    </div>
+  </div></section>
+
+  <!-- Бестселлеры -->
+  <section class="section"><div class="wrap">
+    <div class="section-head reveal"><h2>Любимое покупателями</h2><a class="btn btn--ghost" href="catalog.html">В каталог</a></div>
+    <div class="best">
+      <article class="card reveal"><div class="shot"><svg viewBox="0 0 200 260"><rect x="84" y="6" width="32" height="26" rx="4" fill="#cdbfa9"/><rect x="44" y="48" width="112" height="200" rx="22" fill="#e7dbcb"/></svg></div><div class="b"><span class="nm">Ode No.6 Amber</span><span>8 900 ₽</span></div></article>
+      <article class="card reveal"><div class="shot"><svg viewBox="0 0 200 260"><rect x="84" y="6" width="32" height="26" rx="4" fill="#0f0d0b"/><rect x="44" y="48" width="112" height="200" rx="22" fill="#2b2622"/></svg></div><div class="b"><span class="nm">Velvet Oud</span><span>12 400 ₽</span></div></article>
+      <article class="card reveal"><div class="shot"><svg viewBox="0 0 200 260"><rect x="84" y="6" width="32" height="26" rx="4" fill="#5e6e54"/><rect x="44" y="48" width="112" height="200" rx="22" fill="#7a8b6f"/></svg></div><div class="b"><span class="nm">Sage & Sea</span><span>7 600 ₽</span></div></article>
+    </div>
+  </div></section>
+
+  <!-- Цитата -->
+  <section class="section quote"><div class="wrap reveal">
+    <span class="stars" style="font-size:var(--step-1)">★★★★★</span>
+    <blockquote>«Первый парфюм, про который меня спрашивают, но я ни разу не получала „это слишком“.»</blockquote>
+    <p class="who">— Мария К., покупатель</p>
+  </div></section>
+
+  <!-- Newsletter -->
+  <section class="section"><div class="wrap"><div class="news reveal">
+    <p class="eyebrow" style="color:rgba(255,255,255,.5)">−10% на первый заказ</p>
+    <h2 style="margin-top:var(--space-2)">Подпишитесь на письма Ode</h2>
+    <p style="color:rgba(255,255,255,.7);max-width:40ch;margin:var(--space-2) auto 0">Истории ароматов, ранний доступ к дропам и промокод на первый заказ.</p>
+    <form onsubmit="event.preventDefault(); this.querySelector('button').textContent='Спасибо ✓'">
+      <input class="input" type="email" placeholder="you@mail.com" required>
+      <button class="btn btn--accent" type="submit">Подписаться</button>
+    </form>
+  </div></div></section>
+
+  <footer class="site-foot"><div class="wrap foot-row"><span>© 2026 Maison Ode — демо-вёрстка</span><a href="../index.html">← Все демо</a></div></footer>
+
+  <script>
+    const io = new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  </script>
+</body>
+</html>

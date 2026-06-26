@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Оформление заказа — демо · Артём Татанов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/site.css" />
+  <link rel="stylesheet" href="../css/demo.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='42' fill='%23c2410c'/></svg>" />
+  <style>
+    .checkout { display: grid; grid-template-columns: 1.5fr 1fr; gap: var(--space-6); padding-block: var(--space-5) var(--space-7); align-items: start; }
+    @media (max-width: 920px) { .checkout { grid-template-columns: 1fr; gap: var(--space-4); } }
+
+    .steps { display: flex; gap: var(--space-2); align-items: center; font-size: var(--step--1); color: var(--ink-faint); margin-bottom: var(--space-4); }
+    .steps b { color: var(--ink); }
+    .steps .sep { color: var(--line-strong); }
+
+    fieldset { border: 0; padding: 0; margin: 0 0 var(--space-5); }
+    legend { font-family: var(--font-display); font-size: var(--step-1); margin-bottom: var(--space-3); display: flex; align-items: center; gap: .6em; }
+    legend .n { width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: #fff; font-family: var(--font-sans); font-size: var(--step--1); display: grid; place-items: center; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); margin-bottom: var(--space-2); }
+    .row.one { grid-template-columns: 1fr; }
+    @media (max-width: 520px) { .row { grid-template-columns: 1fr; } }
+
+    /* Способы доставки/оплаты как радио-карточки */
+    .options { display: grid; gap: 10px; }
+    .opt {
+      display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3);
+      border: 1px solid var(--line-strong); border-radius: 12px; cursor: pointer; transition: all .2s var(--ease);
+    }
+    .opt:hover { border-color: var(--ink); }
+    .opt input { accent-color: var(--accent); width: 18px; height: 18px; }
+    .opt:has(input:checked) { border-color: var(--ink); box-shadow: 0 0 0 2px var(--accent-soft); background: var(--paper-2); }
+    .opt .t { flex: 1; }
+    .opt .t small { display: block; color: var(--ink-faint); font-size: var(--step--1); }
+    .opt .pr { font-weight: 600; }
+
+    /* Сводка заказа */
+    .summary { position: sticky; top: 84px; background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--space-4); box-shadow: var(--shadow-sm); }
+    .summary h2 { font-size: var(--step-1); margin-bottom: var(--space-3); }
+    .line-item { display: flex; gap: var(--space-2); padding: var(--space-2) 0; border-bottom: 1px solid var(--line); align-items: center; }
+    .line-item .ph { width: 56px; height: 64px; border-radius: 10px; flex: none; display: grid; place-items: center; background: radial-gradient(120% 90% at 50% 15%, #f3e9dd, #e3d5c2); }
+    .line-item .ph svg { width: 60%; }
+    .line-item .nm { flex: 1; }
+    .line-item .nm small { color: var(--ink-faint); font-size: var(--step--1); }
+    .line-item .am { font-weight: 600; white-space: nowrap; }
+    .promo { display: flex; gap: 8px; margin: var(--space-3) 0; }
+    .promo .input { flex: 1; }
+    .totals { display: grid; gap: 8px; margin-top: var(--space-3); font-size: var(--step-0); }
+    .totals .t { display: flex; justify-content: space-between; color: var(--ink-soft); }
+    .totals .t.free { color: #2f7d4f; }
+    .totals .grand { display: flex; justify-content: space-between; align-items: baseline; padding-top: var(--space-2); border-top: 1px solid var(--line); margin-top: 6px; }
+    .totals .grand b { font-family: var(--font-display); font-size: var(--step-2); }
+    .pay-btn { width: 100%; justify-content: center; padding-block: 1.05em; margin-top: var(--space-3); }
+    .trust { display: flex; gap: var(--space-2); justify-content: center; flex-wrap: wrap; margin-top: var(--space-3); font-size: var(--step--1); color: var(--ink-faint); }
+    .ok { color:#2f7d4f; }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <div class="wrap"><a href="../index.html">← К портфолио</a><span class="label">Демо · Оформление заказа</span></div>
+  </div>
+
+  <header class="shop-head">
+    <div class="wrap shop-nav">
+      <a class="shop-logo" href="#">MAISON&nbsp;ODE</a>
+      <nav class="shop-menu"><a href="catalog.html">Каталог</a><a href="#">Парфюм</a><a href="#">Уход</a></nav>
+      <div class="shop-icons"><span class="bag">Корзина<span class="count">2</span></span></div>
+    </div>
+  </header>
+
+  <main class="wrap checkout">
+    <!-- Форма -->
+    <form class="form" onsubmit="event.preventDefault(); pay();">
+      <div class="steps"><span>Корзина</span><span class="sep">→</span><b>Оформление</b><span class="sep">→</span><span>Оплата</span></div>
+
+      <fieldset>
+        <legend><span class="n">1</span> Контакты</legend>
+        <div class="row">
+          <div class="field"><label for="fn">Имя</label><input class="input" id="fn" placeholder="Артём" required></div>
+          <div class="field"><label for="ln">Фамилия</label><input class="input" id="ln" placeholder="Татанов" required></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="em">E-mail</label><input class="input" id="em" type="email" placeholder="you@mail.com" required></div>
+          <div class="field"><label for="ph">Телефон</label><input class="input" id="ph" placeholder="+7 ___ ___ __ __" required></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="n">2</span> Доставка</legend>
+        <div class="row">
+          <div class="field"><label for="city">Город</label><input class="input" id="city" placeholder="Москва" required></div>
+          <div class="field"><label for="zip">Индекс</label><input class="input" id="zip" placeholder="101000"></div>
+        </div>
+        <div class="row one">
+          <div class="field"><label for="addr">Адрес</label><input class="input" id="addr" placeholder="Улица, дом, квартира" required></div>
+        </div>
+        <div class="options" style="margin-top:var(--space-2)">
+          <label class="opt"><input type="radio" name="ship" value="0" checked onchange="setShip(0)"><span class="t">Самовывоз из бутика<small>Сегодня, ул. Большая Дмитровка 7</small></span><span class="pr">Бесплатно</span></label>
+          <label class="opt"><input type="radio" name="ship" value="390" onchange="setShip(390)"><span class="t">Курьер по городу<small>1–2 дня</small></span><span class="pr">390 ₽</span></label>
+          <label class="opt"><input type="radio" name="ship" value="290" onchange="setShip(290)"><span class="t">Пункт выдачи<small>2–3 дня</small></span><span class="pr">290 ₽</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset style="margin-bottom:0">
+        <legend><span class="n">3</span> Оплата</legend>
+        <div class="options">
+          <label class="opt"><input type="radio" name="pay" checked><span class="t">Картой онлайн<small>Visa · Mastercard · МИР</small></span><span class="pr">✦</span></label>
+          <label class="opt"><input type="radio" name="pay"><span class="t">СБП<small>По QR-коду</small></span><span class="pr">✦</span></label>
+          <label class="opt"><input type="radio" name="pay"><span class="t">При получении<small>Наличные или карта</small></span><span class="pr">✦</span></label>
+        </div>
+      </fieldset>
+    </form>
+
+    <!-- Сводка -->
+    <aside class="summary">
+      <h2>Ваш заказ</h2>
+      <div class="line-item">
+        <span class="ph"><svg viewBox="0 0 200 260"><rect x="84" y="6" width="32" height="26" rx="4" fill="#cdbfa9"/><rect x="44" y="48" width="112" height="200" rx="22" fill="#e7dbcb"/></svg></span>
+        <span class="nm">Ode No.6 Amber Néroli<small>50 мл · Песочный</small></span>
+        <span class="am">8 900 ₽</span>
+      </div>
+      <div class="line-item">
+        <span class="ph"><svg viewBox="0 0 200 260"><rect x="62" y="14" width="76" height="20" rx="6" fill="#cdbfa9"/><rect x="50" y="40" width="100" height="190" rx="18" fill="#d9cdba"/></svg></span>
+        <span class="nm">Renew Serum<small>30 мл</small></span>
+        <span class="am">4 300 ₽</span>
+      </div>
+
+      <div class="promo">
+        <input class="input" id="promo" placeholder="Промокод (попробуй ODE10)">
+        <button class="btn btn--ghost" type="button" onclick="applyPromo()">ОК</button>
+      </div>
+
+      <div class="totals">
+        <div class="t"><span>Товары</span><span>13 200 ₽</span></div>
+        <div class="t" id="discountRow" style="display:none;color:var(--accent)"><span>Скидка ODE10</span><span id="discountVal">−1 320 ₽</span></div>
+        <div class="t free" id="shipRow"><span>Доставка</span><span id="shipVal">Бесплатно</span></div>
+        <div class="grand"><span>Итого</span><b id="grand">13 200 ₽</b></div>
+      </div>
+
+      <button class="btn btn--accent pay-btn" form="" onclick="pay()" type="button" id="payBtn">Оплатить заказ</button>
+      <div class="trust"><span>🔒 Защищённая оплата</span><span>✦ Возврат 30 дней</span></div>
+    </aside>
+  </main>
+
+  <footer class="site-foot"><div class="wrap foot-row"><span>© 2026 Maison Ode — демо-вёрстка</span><a href="../index.html">← Все демо</a></div></footer>
+
+  <script>
+    const base = 13200;
+    let ship = 0, discount = 0;
+    const fmt = (n) => n.toLocaleString('ru-RU') + ' ₽';
+    function recalc() {
+      const total = base - discount + ship;
+      document.getElementById('grand').textContent = fmt(total);
+      const sv = document.getElementById('shipVal'), sr = document.getElementById('shipRow');
+      if (ship === 0) { sv.textContent = 'Бесплатно'; sr.classList.add('free'); }
+      else { sv.textContent = fmt(ship); sr.classList.remove('free'); }
+    }
+    function setShip(v) { ship = v; recalc(); }
+    function applyPromo() {
+      const code = document.getElementById('promo').value.trim().toUpperCase();
+      const row = document.getElementById('discountRow');
+      if (code === 'ODE10') { discount = Math.round(base * 0.1); document.getElementById('discountVal').textContent = '−' + fmt(discount); row.style.display = 'flex'; }
+      else { discount = 0; row.style.display = 'none'; }
+      recalc();
+    }
+    function pay() {
+      const btn = document.getElementById('payBtn');
+      btn.textContent = 'Обрабатываем…'; btn.classList.remove('btn--accent');
+      setTimeout(() => { btn.textContent = '✓ Заказ оформлен'; btn.style.background = '#2f7d4f'; btn.style.borderColor = '#2f7d4f'; }, 900);
+    }
+    recalc();
+  </script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Каталог — демо · Артём Татанов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/site.css" />
+  <link rel="stylesheet" href="../css/demo.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='42' fill='%23c2410c'/></svg>" />
+  <style>
+    .cat-head { padding-block: var(--space-5) var(--space-3); }
+    .cat-head h1 { font-size: var(--step-3); }
+    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; padding-block: var(--space-3); border-block: 1px solid var(--line); position: sticky; top: 52px; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(8px); z-index: 30; }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip { font-size: var(--step--1); padding: .5em 1.1em; border: 1px solid var(--line-strong); border-radius: 100px; cursor: pointer; background: var(--paper-2); transition: all .2s var(--ease); }
+    .chip:hover { border-color: var(--ink); }
+    .chip[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .sort { display: flex; align-items: center; gap: 10px; font-size: var(--step--1); color: var(--ink-soft); }
+    .sort .select { width: auto; padding: .6em 2.2em .6em 1em; }
+    .count-line { font-size: var(--step--1); color: var(--ink-faint); padding-top: var(--space-3); }
+
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); padding-block: var(--space-3) var(--space-7); }
+    @media (max-width: 1000px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 720px) { .grid { grid-template-columns: repeat(2, 1fr); gap: var(--space-2); } }
+
+    .card { display: flex; flex-direction: column; cursor: pointer; }
+    .card .shot { aspect-ratio: 3/4; border-radius: var(--radius); overflow: hidden; position: relative; display: grid; place-items: center; }
+    .card .shot svg { width: 52%; transition: transform .6s var(--ease); filter: drop-shadow(0 18px 18px rgba(70,50,30,.22)); }
+    .card:hover .shot svg { transform: translateY(-8px) scale(1.03); }
+    .card .flag { position: absolute; top: 12px; left: 12px; font-size: 11px; letter-spacing: .04em; background: var(--paper-2); padding: .35em .8em; border-radius: 100px; }
+    .card .flag.sale { background: var(--accent); color: #fff; }
+    .card .like { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%; background: color-mix(in srgb,var(--paper-2) 80%, transparent); border: 1px solid var(--line); display: grid; place-items: center; opacity: 0; transform: translateY(-4px); transition: all .3s var(--ease); }
+    .card:hover .like { opacity: 1; transform: none; }
+    .quick { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: .8em; text-align: center; background: var(--ink); color: #fff; border-radius: 10px; font-size: var(--step--1); opacity: 0; transform: translateY(12px); transition: all .35s var(--ease); }
+    .card:hover .quick { opacity: 1; transform: none; }
+    .card .body { padding-top: var(--space-2); display: grid; gap: 4px; }
+    .card .name { font-family: var(--font-display); font-size: var(--step-0); }
+    .card .cat { font-size: var(--step--1); color: var(--ink-faint); }
+    .card .p { display: flex; align-items: baseline; gap: 8px; margin-top: 2px; }
+    .card .p .now { font-weight: 600; }
+    .card .p .was { font-size: var(--step--1); color: var(--ink-faint); text-decoration: line-through; }
+    .empty { text-align: center; color: var(--ink-faint); padding: var(--space-6) 0; grid-column: 1/-1; }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <div class="wrap"><a href="../index.html">← К портфолио</a><span class="label">Демо · Каталог с фильтрами</span></div>
+  </div>
+
+  <header class="shop-head">
+    <div class="wrap shop-nav">
+      <a class="shop-logo" href="#">MAISON&nbsp;ODE</a>
+      <nav class="shop-menu"><a href="#">Каталог</a><a href="#">Парфюм</a><a href="#">Уход</a><a href="#">О бренде</a></nav>
+      <div class="shop-icons"><span>Поиск</span><span class="bag">Корзина<span class="count">2</span></span></div>
+    </div>
+  </header>
+
+  <div class="wrap cat-head">
+    <p class="eyebrow">Коллекция SS26</p>
+    <h1 style="margin-top:var(--space-2)">Парфюм и уход</h1>
+  </div>
+
+  <div class="wrap toolbar">
+    <div class="chips" id="chips">
+      <button class="chip" data-f="all" aria-pressed="true">Все</button>
+      <button class="chip" data-f="Парфюм" aria-pressed="false">Парфюм</button>
+      <button class="chip" data-f="Уход" aria-pressed="false">Уход</button>
+      <button class="chip" data-f="Дом" aria-pressed="false">Для дома</button>
+      <button class="chip" data-f="sale" aria-pressed="false">Со скидкой</button>
+    </div>
+    <label class="sort">Сортировка
+      <select class="select" id="sort">
+        <option value="pop">По популярности</option>
+        <option value="asc">Сначала дешевле</option>
+        <option value="desc">Сначала дороже</option>
+      </select>
+    </label>
+  </div>
+
+  <p class="wrap count-line" id="countLine"></p>
+  <main class="wrap grid" id="grid"></main>
+
+  <footer class="site-foot"><div class="wrap foot-row"><span>© 2026 Maison Ode — демо-вёрстка</span><a href="../index.html">← Все демо</a></div></footer>
+
+  <script>
+    const bottle = (body, cap) => `<svg viewBox="0 0 200 260"><rect x="84" y="6" width="32" height="26" rx="4" fill="${cap}"/><rect x="90" y="30" width="20" height="20" fill="${cap}" opacity=".85"/><rect x="44" y="48" width="112" height="200" rx="22" fill="${body}"/><rect x="64" y="150" width="72" height="64" rx="8" fill="#fff" opacity=".82"/><text x="100" y="186" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#14110f">ODE</text></svg>`;
+    const jar = (body) => `<svg viewBox="0 0 200 260"><rect x="62" y="14" width="76" height="20" rx="6" fill="#cdbfa9"/><rect x="50" y="40" width="100" height="190" rx="18" fill="${body}"/><circle cx="100" cy="135" r="40" fill="#fff" opacity=".8"/><text x="100" y="140" text-anchor="middle" font-family="Georgia,serif" font-size="15" fill="#14110f">ODE</text></svg>`;
+    const candle = (body) => `<svg viewBox="0 0 200 260"><rect x="55" y="70" width="90" height="160" rx="14" fill="${body}"/><rect x="96" y="40" width="8" height="34" fill="#cdbfa9"/><circle cx="100" cy="36" r="6" fill="#c2410c"/><rect x="72" y="150" width="56" height="46" rx="6" fill="#fff" opacity=".82"/></svg>`;
+
+    const data = [
+      { name: "Ode No.6 Amber", cat: "Парфюм", art: bottle("#e7dbcb","#cdbfa9"), price: 8900, was: 11200, pop: 99 },
+      { name: "Velvet Oud", cat: "Парфюм", art: bottle("#2b2622","#0f0d0b"), price: 12400, pop: 90 },
+      { name: "Sage & Sea", cat: "Парфюм", art: bottle("#7a8b6f","#5e6e54"), price: 7600, was: 9100, pop: 84 },
+      { name: "Terra Roja", cat: "Парфюм", art: bottle("#c2410c","#9a330a"), price: 9900, pop: 76 },
+      { name: "Silk Hand Cream", cat: "Уход", art: jar("#efe2d2"), price: 2400, pop: 71 },
+      { name: "Renew Serum", cat: "Уход", art: jar("#d9cdba"), price: 4300, was: 5200, pop: 88 },
+      { name: "Clay Cleanser", cat: "Уход", art: jar("#c9b59a"), price: 2900, pop: 60 },
+      { name: "Amber Candle", cat: "Дом", art: candle("#e7dbcb"), price: 3500, pop: 67 },
+      { name: "Cedar Candle", cat: "Дом", art: candle("#b9a98f"), price: 3500, was: 4200, pop: 73 },
+      { name: "Néroli Mist", cat: "Дом", art: jar("#f1e7d8"), price: 3100, pop: 55 },
+      { name: "Iris Eau Fraîche", cat: "Парфюм", art: bottle("#cfd6cb","#aeb8a6"), price: 6800, pop: 64 },
+      { name: "Night Balm", cat: "Уход", art: jar("#2b2622"), price: 3800, was: 4600, pop: 58 },
+    ];
+    const fmt = (n) => n.toLocaleString('ru-RU') + ' ₽';
+    let filter = 'all', sort = 'pop';
+    const grid = document.getElementById('grid');
+    const countLine = document.getElementById('countLine');
+
+    function render() {
+      let list = data.filter(p => filter === 'all' ? true : filter === 'sale' ? p.was : p.cat === filter);
+      if (sort === 'asc') list.sort((a,b)=>a.price-b.price);
+      else if (sort === 'desc') list.sort((a,b)=>b.price-a.price);
+      else list.sort((a,b)=>b.pop-a.pop);
+
+      countLine.textContent = `${list.length} ${plural(list.length)}`;
+      grid.innerHTML = list.length ? list.map(p => `
+        <article class="card">
+          <div class="shot" style="background:radial-gradient(120% 90% at 50% 15%, #f3e9dd, #e3d5c2)">
+            ${p.was ? '<span class="flag sale">−'+Math.round((1-p.price/p.was)*100)+'%</span>' : (p.pop>85?'<span class="flag">Хит</span>':'')}
+            <button class="like" aria-label="В избранное">♡</button>
+            ${p.art}
+            <div class="quick">Быстрый просмотр</div>
+          </div>
+          <div class="body">
+            <span class="cat">${p.cat}</span>
+            <span class="name">${p.name}</span>
+            <span class="p"><span class="now">${fmt(p.price)}</span>${p.was?'<span class="was">'+fmt(p.was)+'</span>':''}</span>
+          </div>
+        </article>`).join('') : '<p class="empty">Ничего не найдено. Сбрось фильтр.</p>';
+    }
+    function plural(n){ const a=n%10,b=n%100; return a===1&&b!==11?'товар':a>=2&&a<=4&&(b<10||b>=20)?'товара':'товаров'; }
+
+    document.querySelectorAll('#chips .chip').forEach(c => c.onclick = () => {
+      document.querySelectorAll('#chips .chip').forEach(x=>x.setAttribute('aria-pressed','false'));
+      c.setAttribute('aria-pressed','true'); filter = c.dataset.f; render();
+    });
+    document.getElementById('sort').onchange = (e) => { sort = e.target.value; render(); };
+    render();
+  </script>
+</body>
+</html>

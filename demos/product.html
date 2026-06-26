@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Карточка товара — демо · Артём Татанов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/site.css" />
+  <link rel="stylesheet" href="../css/demo.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='42' fill='%23c2410c'/></svg>" />
+  <style>
+    .product { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: var(--space-6); align-items: start; padding-block: var(--space-5) var(--space-7); }
+    @media (max-width: 880px) { .product { grid-template-columns: 1fr; gap: var(--space-4); } }
+
+    /* Галерея */
+    .gallery { position: sticky; top: 84px; display: grid; gap: var(--space-2); }
+    .stage {
+      aspect-ratio: 4/5; border-radius: var(--radius-lg); overflow: hidden; position: relative;
+      display: grid; place-items: center; box-shadow: var(--shadow-md);
+      background: radial-gradient(120% 90% at 50% 12%, #f3e9dd 0%, #e7dbcb 55%, #d8c8b3 100%);
+    }
+    .stage .scene { width: 62%; filter: drop-shadow(0 28px 30px rgba(70,50,30,.28)); transition: transform .6s var(--ease); }
+    .stage:hover .scene { transform: translateY(-6px) scale(1.02); }
+    .stage .badge { position: absolute; top: 16px; left: 16px; background: var(--ink); color: #fff; font-size: var(--step--1); padding: .4em 1em; border-radius: 100px; letter-spacing: .04em; }
+    .thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-2); }
+    .thumb { aspect-ratio: 1; border-radius: 12px; border: 1px solid var(--line); cursor: pointer; overflow: hidden; display: grid; place-items: center; transition: border-color .25s var(--ease); }
+    .thumb svg { width: 56%; }
+    .thumb[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 2px var(--paper) inset; }
+
+    /* Инфо */
+    .info { display: grid; gap: var(--space-3); }
+    .info .crumbs { font-size: var(--step--1); color: var(--ink-faint); letter-spacing: .04em; }
+    .info h1 { font-size: var(--step-3); }
+    .rate-row { display: flex; align-items: center; gap: var(--space-2); }
+    .rate-row .n { font-size: var(--step--1); color: var(--ink-soft); }
+    .opt-group { display: grid; gap: 10px; }
+    .opt-group .opt-label { font-size: var(--step--1); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-faint); }
+    .buy-row { display: grid; grid-template-columns: 1fr auto; gap: var(--space-2); margin-top: var(--space-2); }
+    .qty { display: inline-flex; align-items: center; border: 1px solid var(--line-strong); border-radius: 100px; overflow: hidden; }
+    .qty button { width: 44px; height: 48px; background: var(--paper-2); cursor: pointer; border: 0; font-size: var(--step-1); color: var(--ink-soft); }
+    .qty button:hover { color: var(--ink); }
+    .qty span { width: 40px; text-align: center; font-variant-numeric: tabular-nums; }
+    .add { width: 100%; justify-content: center; padding-block: 1.05em; }
+    .perks { display: flex; gap: var(--space-3); flex-wrap: wrap; font-size: var(--step--1); color: var(--ink-soft); margin-top: var(--space-1); }
+    .perks span { display: inline-flex; gap: .5em; align-items: center; }
+    .toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(120%); background: var(--ink); color: #fff; padding: .9em 1.4em; border-radius: 100px; box-shadow: var(--shadow-lg); font-size: var(--step--1); transition: transform .5s var(--ease); z-index: 80; }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <!-- Навигация по демо -->
+  <div class="demo-bar">
+    <div class="wrap">
+      <a href="../index.html">← К портфолио</a>
+      <span class="label">Демо · Карточка товара</span>
+    </div>
+  </div>
+
+  <!-- Шапка магазина -->
+  <header class="shop-head">
+    <div class="wrap shop-nav">
+      <a class="shop-logo" href="#">MAISON&nbsp;ODE</a>
+      <nav class="shop-menu">
+        <a href="catalog.html">Каталог</a><a href="#">Парфюм</a><a href="#">Уход</a><a href="#">О бренде</a>
+      </nav>
+      <div class="shop-icons">
+        <span>Поиск</span>
+        <span class="bag">Корзина<span class="count" id="bagCount">0</span></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap product">
+    <!-- Галерея -->
+    <section class="gallery">
+      <div class="stage">
+        <span class="badge">Новинка</span>
+        <div class="scene" id="scene"></div>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+    </section>
+
+    <!-- Информация -->
+    <section class="info">
+      <p class="crumbs">Парфюм / Унисекс / Ode No.6</p>
+      <h1>Ode No.6 — Amber&nbsp;Néroli</h1>
+      <div class="rate-row">
+        <span class="stars">★★★★★</span>
+        <span class="n">4.9 · 218 отзывов</span>
+      </div>
+      <p class="price">8 900 ₽ <span class="old">11 200 ₽</span></p>
+      <p class="muted">Тёплый янтарь, нероли и кедр. Шлейф, который замечают, но не запоминают как навязчивый — ровно столько, сколько нужно.</p>
+
+      <div class="opt-group">
+        <span class="opt-label">Объём</span>
+        <div class="sizes" id="sizes">
+          <button class="size" aria-pressed="false">30&nbsp;мл</button>
+          <button class="size" aria-pressed="true">50&nbsp;мл</button>
+          <button class="size" aria-pressed="false">100&nbsp;мл</button>
+          <button class="size" disabled>200&nbsp;мл</button>
+        </div>
+      </div>
+
+      <div class="opt-group">
+        <span class="opt-label">Флакон</span>
+        <div class="swatches" id="swatches">
+          <button class="swatch" style="background:#e7dbcb" aria-pressed="true" title="Песочный"></button>
+          <button class="swatch" style="background:#2b2622" aria-pressed="false" title="Графит"></button>
+          <button class="swatch" style="background:#7a8b6f" aria-pressed="false" title="Шалфей"></button>
+          <button class="swatch" style="background:#c2410c" aria-pressed="false" title="Терракота"></button>
+        </div>
+      </div>
+
+      <div class="buy-row">
+        <button class="btn btn--accent add" id="addBtn">Добавить в корзину · <span id="priceInline">8 900 ₽</span></button>
+        <div class="qty" aria-label="Количество">
+          <button id="minus" aria-label="Меньше">−</button>
+          <span id="qty">1</span>
+          <button id="plus" aria-label="Больше">+</button>
+        </div>
+      </div>
+
+      <div class="perks">
+        <span>✦ Бесплатная доставка от 5 000 ₽</span>
+        <span>✦ Возврат 30 дней</span>
+        <span>✦ Пробник в подарок</span>
+      </div>
+
+      <div style="margin-top:var(--space-3)">
+        <details class="acc" open>
+          <summary>Описание <span class="ico">＋</span></summary>
+          <div class="acc-body">Верхние ноты: бергамот, нероли. Сердце: янтарь, ирис. База: кедр, мускус, ваниль. Стойкость 8–10 часов, средний шлейф.</div>
+        </details>
+        <details class="acc">
+          <summary>Состав <span class="ico">＋</span></summary>
+          <div class="acc-body">Alcohol Denat., Parfum (Fragrance), Aqua, Limonene, Linalool, Coumarin. Без красителей.</div>
+        </details>
+        <details class="acc">
+          <summary>Доставка и возврат <span class="ico">＋</span></summary>
+          <div class="acc-body">Отправка в течение 24 часов. Доставка по РФ 1–3 дня. Возврат в течение 30 дней при сохранении упаковки.</div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">Добавлено в корзину</div>
+
+  <footer class="site-foot"><div class="wrap foot-row"><span>© 2026 Maison Ode — демо-вёрстка</span><a href="../index.html">← Все демо</a></div></footer>
+
+  <script>
+    // SVG-флакон в выбранном цвете
+    const bottle = (body, cap) => `
+      <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
+        <rect x="84" y="6" width="32" height="26" rx="4" fill="${cap}"/>
+        <rect x="90" y="30" width="20" height="20" fill="${cap}" opacity=".85"/>
+        <rect x="44" y="48" width="112" height="200" rx="22" fill="${body}"/>
+        <rect x="44" y="48" width="112" height="200" rx="22" fill="url(#g)" />
+        <rect x="64" y="150" width="72" height="70" rx="8" fill="#fff" opacity=".82"/>
+        <text x="100" y="180" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="#14110f">ODE</text>
+        <text x="100" y="200" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" letter-spacing="3" fill="#5c554f">N°6</text>
+        <defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity=".35"/>
+          <stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+          <stop offset="1" stop-color="#000" stop-opacity=".12"/>
+        </linearGradient></defs>
+      </svg>`;
+    const variants = [
+      { body: "#e7dbcb", cap: "#cdbfa9" },
+      { body: "#2b2622", cap: "#0f0d0b" },
+      { body: "#7a8b6f", cap: "#5e6e54" },
+      { body: "#c2410c", cap: "#9a330a" },
+    ];
+    const scene = document.getElementById('scene');
+    const thumbs = document.getElementById('thumbs');
+    let current = 0;
+    const render = () => { scene.innerHTML = bottle(variants[current].body, variants[current].cap); };
+    variants.forEach((v, i) => {
+      const t = document.createElement('button');
+      t.className = 'thumb'; t.setAttribute('aria-pressed', i === 0); t.innerHTML = bottle(v.body, v.cap);
+      t.onclick = () => { current = i; render(); syncThumbs(); syncSwatch(i); };
+      thumbs.appendChild(t);
+    });
+    const syncThumbs = () => [...thumbs.children].forEach((t, i) => t.setAttribute('aria-pressed', i === current));
+    render();
+
+    // Свотчи синхронизированы с галереей
+    const swatches = [...document.querySelectorAll('#swatches .swatch')];
+    const syncSwatch = (i) => swatches.forEach((s, j) => s.setAttribute('aria-pressed', i === j));
+    swatches.forEach((s, i) => s.onclick = () => { current = i; render(); syncThumbs(); syncSwatch(i); });
+
+    // Размер -> цена
+    const prices = { '30 мл': 5900, '50 мл': 8900, '100 мл': 13500 };
+    const fmt = (n) => n.toLocaleString('ru-RU') + ' ₽';
+    let unit = 8900;
+    document.querySelectorAll('#sizes .size:not([disabled])').forEach(b => {
+      b.onclick = () => {
+        document.querySelectorAll('#sizes .size').forEach(x => x.setAttribute('aria-pressed', 'false'));
+        b.setAttribute('aria-pressed', 'true');
+        unit = prices[b.textContent.replace(/\s/g, ' ').replace('\u00a0',' ').trim()] || unit;
+        updatePrice();
+      };
+    });
+
+    // Количество + цена
+    let qty = 1;
+    const qtyEl = document.getElementById('qty');
+    const priceInline = document.getElementById('priceInline');
+    const updatePrice = () => priceInline.textContent = fmt(unit * qty);
+    document.getElementById('plus').onclick = () => { qty++; qtyEl.textContent = qty; updatePrice(); };
+    document.getElementById('minus').onclick = () => { if (qty > 1) { qty--; qtyEl.textContent = qty; updatePrice(); } };
+
+    // Корзина + тост
+    const toast = document.getElementById('toast');
+    let bag = 0;
+    document.getElementById('addBtn').onclick = () => {
+      bag += qty; document.getElementById('bagCount').textContent = bag;
+      toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 1800);
+    };
+  </script>
+</body>
+</html>

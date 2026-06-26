@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Артём Татанов — Frontend / HTML·CSS для красивых интернет-магазинов</title>
+  <meta name="description" content="Портфолио фронтенд-вёрстки: чистый, адаптивный HTML/CSS для e-commerce. Карточки товара, каталог, чек-аут, посадочные." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/site.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='42' fill='%23c2410c'/></svg>" />
+</head>
+<body>
+
+  <!-- Шапка -->
+  <header class="site-head" id="top">
+    <div class="wrap nav">
+      <a class="brand" href="#top">
+        <span class="dot"></span> Артём&nbsp;Татанов
+      </a>
+      <nav class="nav-links">
+        <a href="#work" class="hide-sm">Работы</a>
+        <a href="#approach" class="hide-sm">Подход</a>
+        <a href="#about" class="hide-sm">Об&nbsp;авторе</a>
+        <a class="btn btn--ghost nav-cta" href="#contact">Связаться</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow reveal">Frontend · HTML / CSS · E-commerce</p>
+      <h1 class="display hero-title reveal">Делаю магазины, <span class="accent">в которые</span> хочется вернуться.</h1>
+      <p class="lead hero-sub reveal">
+        Верстаю чистый, адаптивный интерфейс на HTML/CSS — flex, grid, типографика по сетке.
+        Превращаю референсы в страницы, где отступы дышат, ритм ровный, а взгляд сам идёт туда, куда нужно.
+      </p>
+      <div class="hero-actions reveal">
+        <a class="btn btn--accent" href="#work">Смотреть работы <span class="arrow">→</span></a>
+        <a class="btn btn--ghost" href="#contact">Написать мне</a>
+      </div>
+      <div class="hero-meta reveal">
+        <div><span class="num">4</span><span class="lbl">живых демо-блока</span></div>
+        <div><span class="num">100%</span><span class="lbl">ручной CSS, без фреймворков</span></div>
+        <div><span class="num">∞</span><span class="lbl">внимания к пикселю</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Бегущая строка -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Карточка товара</span><span>Каталог</span><span>Чек-аут</span><span>Посадочная</span>
+      <span>Карточка товара</span><span>Каталог</span><span>Чек-аут</span><span>Посадочная</span>
+    </div>
+  </div>
+
+  <!-- Работы -->
+  <section class="section" id="work">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Избранные блоки интернет-магазина</h2>
+        <p class="muted">Четыре живых демо. Каждый собран вручную на HTML/CSS — кликни и потыкай, всё адаптивно.</p>
+      </div>
+
+      <div class="work-grid">
+        <!-- Посадочная -->
+        <a class="work work--wide reveal" href="demos/landing.html">
+          <div class="work-canvas">
+            <div class="preview preview-pad" style="background:linear-gradient(135deg,#f4e3d7,#f6f3ee);align-content:center;">
+              <p class="eyebrow" style="color:var(--accent)">New Drop · SS26</p>
+              <p class="serif" style="font-size:var(--step-4);line-height:.95;max-width:14ch;margin-top:.2em">Тихая роскошь повседневного.</p>
+            </div>
+          </div>
+          <div class="work-body">
+            <div><h3>Посадочная страница бренда</h3><p class="meta">HERO · STORYTELLING · CTA</p></div>
+            <span class="work-arrow">→</span>
+          </div>
+        </a>
+
+        <!-- Каталог -->
+        <a class="work reveal" href="demos/catalog.html">
+          <div class="work-canvas">
+            <div class="preview preview-pad" style="background:var(--paper-2);align-content:center;gap:8px;display:grid;grid-template-columns:1fr 1fr;">
+              <div style="background:#e9e2d7;border-radius:10px;aspect-ratio:3/4"></div>
+              <div style="background:#ddd3c5;border-radius:10px;aspect-ratio:3/4"></div>
+              <div style="background:#e3d8c8;border-radius:10px;aspect-ratio:3/4"></div>
+              <div style="background:#efe7da;border-radius:10px;aspect-ratio:3/4"></div>
+            </div>
+          </div>
+          <div class="work-body">
+            <div><h3>Каталог с фильтрами</h3><p class="meta">GRID · ФИЛЬТРЫ · ХОВЕРЫ</p></div>
+            <span class="work-arrow">→</span>
+          </div>
+        </a>
+
+        <!-- Карточка товара -->
+        <a class="work reveal" href="demos/product.html">
+          <div class="work-canvas">
+            <div class="preview preview-pad" style="background:#eee7db;align-content:center;display:grid;grid-template-columns:1.1fr .9fr;gap:14px;">
+              <div style="background:#ddd1bf;border-radius:12px;aspect-ratio:4/5"></div>
+              <div style="align-content:center;display:grid;gap:8px">
+                <div style="height:10px;width:70%;background:#cdbfa9;border-radius:6px"></div>
+                <div style="height:10px;width:45%;background:#d9cdba;border-radius:6px"></div>
+                <div style="height:34px;width:100%;background:var(--ink);border-radius:8px;margin-top:8px"></div>
+              </div>
+            </div>
+          </div>
+          <div class="work-body">
+            <div><h3>Карточка товара</h3><p class="meta">ГАЛЕРЕЯ · ВЫБОР · ДЕТАЛИ</p></div>
+            <span class="work-arrow">→</span>
+          </div>
+        </a>
+
+        <!-- Чек-аут -->
+        <a class="work work--wide reveal" href="demos/checkout.html">
+          <div class="work-canvas">
+            <div class="preview preview-checkout preview-pad" style="align-content:center;display:grid;grid-template-columns:1.4fr 1fr;gap:24px;">
+              <div style="display:grid;gap:10px">
+                <div style="height:12px;width:30%;background:rgba(255,255,255,.5);border-radius:6px"></div>
+                <div style="height:44px;width:100%;background:rgba(255,255,255,.12);border-radius:10px"></div>
+                <div style="height:44px;width:100%;background:rgba(255,255,255,.12);border-radius:10px"></div>
+              </div>
+              <div style="background:rgba(255,255,255,.08);border-radius:14px;padding:18px;align-content:center;display:grid;gap:8px">
+                <div style="height:10px;width:60%;background:rgba(255,255,255,.4);border-radius:6px"></div>
+                <div style="height:10px;width:80%;background:rgba(255,255,255,.25);border-radius:6px"></div>
+                <div style="height:38px;width:100%;background:var(--accent);border-radius:8px;margin-top:6px"></div>
+              </div>
+            </div>
+          </div>
+          <div class="work-body">
+            <div><h3>Оформление заказа (чек-аут)</h3><p class="meta">ФОРМЫ · СВОДКА · ДОВЕРИЕ</p></div>
+            <span class="work-arrow">→</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Подход -->
+  <section class="section" id="approach" style="background:var(--paper-2);border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Как я держу планку визуала</h2>
+        <p class="muted">Красота — это не украшение в конце. Это решения, принятые на каждом шаге.</p>
+      </div>
+      <div class="principles">
+        <div class="principle reveal">
+          <span class="no">01</span>
+          <h3>Сетка и ритм</h3>
+          <p class="muted">Всё на одной модульной шкале и базовой сетке 8px. Отступы не «на глаз», а по системе — поэтому страница выглядит спокойной и собранной.</p>
+        </div>
+        <div class="principle reveal">
+          <span class="no">02</span>
+          <h3>Типографика</h3>
+          <p class="muted">Контраст шрифтовой пары, выверенный межстрочный и длина строки 45–75 знаков. Текст должен читаться, а заголовки — звучать.</p>
+        </div>
+        <div class="principle reveal">
+          <span class="no">03</span>
+          <h3>Детали и состояния</h3>
+          <p class="muted">Ховеры, фокус, пустые состояния, адаптив до мобайла. Те самые «4 пикселя», из-за которых сайт либо дышит, либо нет.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Об авторе -->
+  <section class="section" id="about">
+    <div class="wrap about">
+      <div class="reveal">
+        <p class="eyebrow">Об авторе</p>
+        <h2 style="margin-top:var(--space-3)">Мне важно, чтобы было красиво — и я умею это собрать руками.</h2>
+        <div class="stack" style="margin-top:var(--space-4)">
+          <p class="muted">Я верстаю интерфейсы на чистом HTML/CSS: уверенно владею flex и grid, делаю адаптив от мобильного до широких экранов, люблю аккуратный, читаемый код без лишних зависимостей.</p>
+          <p class="muted">У меня есть «насмотренность»: я разбираю чужие сайты на детали — где типографика проседает, где ритм сбит, где не хватает воздуха. И умею это чинить. Готов работать в Claude Code и быстро влиться в процесс студии.</p>
+        </div>
+        <div class="hero-actions" style="margin-top:var(--space-4)">
+          <a class="btn" href="#contact">Обсудить тестовое <span class="arrow">→</span></a>
+        </div>
+      </div>
+      <aside class="about-card reveal">
+        <p class="eyebrow">Стек и навыки</p>
+        <h3 style="margin-top:var(--space-2)">Что в руках</h3>
+        <ul class="about-list">
+          <li><span class="k">Вёрстка</span><span>Семантический HTML5, BEM-подход</span></li>
+          <li><span class="k">CSS</span><span>Flexbox, Grid, clamp(), custom properties</span></li>
+          <li><span class="k">Адаптив</span><span>Mobile-first, fluid typography</span></li>
+          <li><span class="k">Визуал</span><span>Типографика, сетки, цвет, ритм</span></li>
+          <li><span class="k">Доступн.</span><span>Контраст, фокус, prefers-reduced-motion</span></li>
+          <li><span class="k">Инстр.</span><span>Claude Code, Git, Figma-референсы</span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Контакт -->
+  <section class="section" id="contact" style="background:var(--ink);color:var(--paper)">
+    <div class="wrap cta">
+      <p class="eyebrow reveal" style="color:rgba(255,255,255,.5)">Как откликнуться</p>
+      <h2 class="display reveal" style="color:var(--white);margin-top:var(--space-3)">Готов к тестовому блоку.</h2>
+      <p class="lead reveal" style="color:rgba(255,255,255,.7);max-width:46ch;margin:var(--space-3) auto 0">
+        Дайте блок интернет-магазина — сверстаю аккуратно, по сетке и адаптивно. Покажу, что глаз есть.
+      </p>
+      <a class="cta-mail reveal" href="mailto:hello@example.com">hello@example.com</a>
+      <div class="hero-actions reveal" style="justify-content:center;margin-top:var(--space-4)">
+        <a class="btn btn--accent" href="https://t.me/" target="_blank" rel="noopener">Telegram</a>
+        <a class="btn btn--ghost" href="#" style="--fg:var(--white);border-color:rgba(255,255,255,.3)">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Подвал -->
+  <footer class="site-foot">
+    <div class="wrap foot-row">
+      <span>© 2026 Артём Татанов</span>
+      <span>Свёрстано вручную на HTML / CSS · без фреймворков</span>
+      <a href="#top">Наверх ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    // Появление при скролле
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el, i) => {
+      el.style.transitionDelay = (i % 4) * 60 + 'ms';
+      io.observe(el);
+    });
+    // Тень шапки при скролле
+    const head = document.querySelector('.site-head');
+    const onScroll = () => head.classList.toggle('scrolled', window.scrollY > 8);
+    onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+  </script>
+</body>
+</html>
