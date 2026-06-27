@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roast & Co — крафтовый кофе</title>
+  <meta name="description" content="Свежий крафтовый кофе. Сорта из лучших регионов мира, обжарка в день заказа." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='42' fill='%23a6522c'/></svg>" />
+  <style>
+    :root {
+      --cream: #f6efe6;
+      --cream-2: #fffdf9;
+      --espresso: #241712;
+      --espresso-soft: #5b4a40;
+      --faint: #6b5a4c;       /* затемнён для контраста ≥4.5:1 на кремовом фоне */
+      --line: #e7ddd0;
+      --line-strong: #d8c9b8;
+      --accent: #a6522c;      /* карамельно-терракотовый */
+      --accent-dark: #84401f;
+      --shadow-sm: 0 1px 2px rgba(36,23,18,.05), 0 2px 10px rgba(36,23,18,.05);
+      --shadow-md: 0 10px 30px rgba(36,23,18,.10);
+      --shadow-lg: 0 24px 60px rgba(36,23,18,.16);
+      --display: "Playfair Display", Georgia, serif;
+      --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --maxw: 1200px;
+      --radius: 16px;
+      --radius-lg: 24px;
+      --ease: cubic-bezier(.22,1,.36,1);
+      /* модульная шкала на clamp() для fluid-типографики */
+      --t--1: clamp(.8rem, .78rem + .08vw, .85rem);
+      --t-0:  clamp(1rem, .96rem + .18vw, 1.1rem);
+      --t-1:  clamp(1.2rem, 1.12rem + .35vw, 1.4rem);
+      --t-2:  clamp(1.5rem, 1.34rem + .7vw, 2rem);
+      --t-3:  clamp(2rem, 1.6rem + 1.7vw, 3.1rem);
+      --t-4:  clamp(2.6rem, 1.9rem + 3vw, 4.6rem);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    * { margin: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: var(--sans);
+      font-size: var(--t-0);
+      line-height: 1.6;
+      color: var(--espresso);
+      background: var(--cream);
+      overflow-x: hidden;          /* страховка от горизонтального скролла на узких экранах */
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; padding: 0; }
+    button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+    ::selection { background: var(--accent); color: #fff; }
+
+    h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.1; letter-spacing: -.01em; }
+    h1 { font-weight: 700; }
+
+    .wrap { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2rem); }
+
+    .eyebrow {
+      font-family: var(--sans); font-size: var(--t--1); letter-spacing: .18em;
+      text-transform: uppercase; color: var(--accent); font-weight: 600;
+    }
+
+    /* — Кнопки — */
+    .btn {
+      --bg: var(--espresso); --fg: var(--cream-2);
+      display: inline-flex; align-items: center; gap: .6em;
+      padding: .95em 1.7em; background: var(--bg); color: var(--fg);
+      border: 1px solid var(--bg); border-radius: 100px;
+      font-size: var(--t-0); font-weight: 500; letter-spacing: .01em;
+      transition: transform .3s var(--ease), background .3s var(--ease), box-shadow .3s var(--ease), color .3s var(--ease);
+    }
+    .btn:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .btn:active { transform: translateY(-1px); }
+    .btn--accent { --bg: var(--accent); }
+    .btn--accent:hover { background: var(--accent-dark); }
+    .btn--ghost { --bg: transparent; --fg: var(--espresso); border-color: var(--line-strong); }
+    .btn--ghost:hover { background: var(--espresso); color: var(--cream-2); border-color: var(--espresso); }
+    .btn .arrow { transition: transform .3s var(--ease); }
+    .btn:hover .arrow { transform: translateX(4px); }
+
+    /* ============ ШАПКА ============ */
+    .site-head { position: absolute; inset: 0 0 auto; z-index: 10; }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 84px; }
+    .brand { font-family: var(--display); font-size: var(--t-1); display: flex; align-items: center; gap: .5em; }
+    .brand .bean { width: 22px; height: 22px; background: var(--accent); border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; position: relative; transform: rotate(-20deg); }
+    .brand .bean::after { content: ""; position: absolute; inset: 3px; border-left: 2px solid var(--cream); border-radius: 50%; transform: rotate(20deg); }
+    .nav-links { display: flex; gap: 2rem; font-size: var(--t-0); }
+    .nav-links a { color: var(--espresso-soft); transition: color .25s var(--ease); }
+    .nav-links a:hover { color: var(--espresso); }
+    .nav .cart { display: inline-flex; align-items: center; gap: .5em; font-size: var(--t-0); color: var(--espresso); transition: color .25s var(--ease); }
+    .nav .cart:hover { color: var(--accent); }
+    .nav .cart b { transition: transform .25s var(--ease); }
+    .nav .cart.bump b { transform: scale(1.35); }
+    @media (max-width: 768px) { .nav-links { display: none; } }
+
+    /* ============ HERO ============ */
+    .hero {
+      position: relative; overflow: hidden;
+      background:
+        radial-gradient(120% 120% at 85% 10%, rgba(166,82,44,.16), transparent 55%),
+        linear-gradient(140deg, #f3e7d6 0%, #ecdcc6 38%, #d8b894 100%);
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: center; padding-block: clamp(8rem, 16vh, 11rem) clamp(4rem, 9vh, 6.5rem);
+    }
+    .hero-copy { max-width: 36ch; }
+    .hero h1 { font-size: var(--t-4); margin-top: 1.2rem; }
+    .hero h1 .ink { color: var(--accent); font-style: italic; }
+    .hero .sub { font-size: var(--t-1); color: var(--espresso-soft); margin-top: 1.4rem; line-height: 1.5; }
+    .hero-actions { display: flex; gap: .9rem; margin-top: 2.4rem; flex-wrap: wrap; }
+    .hero-trust { display: flex; gap: 2rem; margin-top: 3rem; padding-top: 1.6rem; border-top: 1px solid rgba(36,23,18,.12); flex-wrap: wrap; }
+    .hero-trust .num { font-family: var(--display); font-size: var(--t-2); display: block; line-height: 1; }
+    .hero-trust .lbl { font-size: var(--t--1); color: var(--espresso-soft); letter-spacing: .03em; }
+
+    .hero-media { position: relative; }
+    .hero-media .photo {
+      aspect-ratio: 4/5; width: 100%; object-fit: cover; border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg); background: #cbb08f;
+    }
+    .hero-media .chip {
+      position: absolute; left: -18px; bottom: 36px; background: var(--cream-2);
+      border-radius: 16px; padding: .9rem 1.2rem; box-shadow: var(--shadow-md);
+      display: flex; align-items: center; gap: .8rem;
+    }
+    .hero-media .chip .dot { width: 38px; height: 38px; border-radius: 12px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 1.2rem; }
+    .hero-media .chip b { font-family: var(--display); font-size: var(--t-0); display: block; }
+    .hero-media .chip span { font-size: var(--t--1); color: var(--faint); }
+    @media (max-width: 768px) {
+      .hero-grid { grid-template-columns: 1fr; padding-block: 7rem 3.5rem; }
+      .hero-media { order: -1; }
+      .hero-media .photo { aspect-ratio: 16/11; }
+      .hero-media .chip { left: 12px; bottom: 12px; }
+    }
+
+    /* ============ КАТАЛОГ ============ */
+    .catalog { padding-block: clamp(4rem, 10vh, 7rem); }
+    .cat-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; margin-bottom: 2.6rem; flex-wrap: wrap; }
+    .cat-head h2 { font-size: var(--t-3); }
+    .cat-head p { color: var(--espresso-soft); max-width: 38ch; margin-top: .4rem; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);  /* десктоп: 3 в ряд */
+      gap: clamp(1rem, 2.2vw, 1.8rem);
+    }
+    @media (max-width: 768px) { .grid { grid-template-columns: repeat(2, 1fr); } } /* планшет: 2 */
+    @media (max-width: 480px) {
+      .grid { grid-template-columns: 1fr; gap: 1.2rem; }                            /* мобайл: 1 карточка во всю ширину */
+      /* кнопки на всю ширину экрана */
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-actions .btn { width: 100%; justify-content: center; }
+      .cat-head .btn { width: 100%; justify-content: center; }
+      /* карточка: цена сверху, кнопка «В корзину» на всю ширину снизу */
+      .card-foot { flex-direction: column; align-items: stretch; gap: .7rem; }
+      .card .add { width: 100%; justify-content: center; padding-block: .85em; }
+    }
+
+    .card {
+      background: var(--cream-2); border: 1px solid var(--line); border-radius: var(--radius);
+      overflow: hidden; display: flex; flex-direction: column;
+      transition: transform .45s var(--ease), box-shadow .45s var(--ease), border-color .45s var(--ease);
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--line-strong); }
+    .card-media { position: relative; aspect-ratio: 1/1; overflow: hidden; background: #e3d5c2; border-bottom: 1px solid var(--line); }
+    .card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+    .card:hover .card-media img { transform: scale(1.06); }
+    .card-media .badge {
+      position: absolute; top: 12px; left: 12px; background: rgba(255,253,249,.92);
+      backdrop-filter: blur(4px); font-size: var(--t--1); font-weight: 500;
+      padding: .35em .85em; border-radius: 100px; color: var(--espresso);
+    }
+    .card-body { padding: 1.2rem 1.3rem 1.4rem; display: flex; flex-direction: column; gap: .55rem; flex: 1; }
+    .card .origin { font-size: var(--t--1); letter-spacing: .05em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+    .card h3 { font-size: var(--t-1); }
+    .card .desc { font-size: var(--t--1); color: var(--espresso-soft); margin-top: -.1rem; }
+    .card .notes { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .2rem; }
+    .card .tag { font-size: var(--t--1); color: var(--espresso-soft); border: 1px solid var(--line-strong); border-radius: 100px; padding: .2em .7em; }
+    .card-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .7rem .8rem; margin-top: auto; padding-top: 1rem; }
+    .card .price { white-space: nowrap; }
+    .card .add { flex-shrink: 0; }
+    .card .price { font-family: var(--display); font-size: var(--t-2); }
+    .card .price span { font-size: var(--t--1); color: var(--faint); font-family: var(--sans); }
+    .add {
+      display: inline-flex; align-items: center; gap: .5em; padding: .7em 1.2em;
+      background: var(--espresso); color: var(--cream-2); border-radius: 100px;
+      font-size: var(--t--1); font-weight: 500; white-space: nowrap;
+      transition: background .3s var(--ease), transform .3s var(--ease);
+    }
+    .add:hover { background: var(--accent); transform: translateY(-2px); }
+    .add:active { transform: scale(.97); }
+    .add.added { background: #3f7d52; }
+
+    /* ============ ПОДВАЛ ============ */
+    .foot { border-top: 1px solid var(--line); padding-block: 2rem; }
+    .foot .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: var(--t--1); color: var(--faint); }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Шапка -->
+  <header class="site-head">
+    <div class="wrap nav">
+      <a class="brand" href="#"><span class="bean"></span> Roast&nbsp;&amp;&nbsp;Co</a>
+      <nav class="nav-links">
+        <a href="#catalog">Каталог</a>
+        <a href="#">Подписка</a>
+        <a href="#">Об обжарке</a>
+        <a href="#">Контакты</a>
+      </nav>
+      <button class="cart" type="button" aria-label="Открыть корзину">Корзина · <b id="cartCount">0</b></button>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Обжарка в день заказа</p>
+        <h1>Свежий <span class="ink">крафтовый</span> кофе</h1>
+        <p class="sub">Сорта из лучших регионов мира. Обжариваем в день заказа — чтобы в чашке была свежесть, а не полка склада.</p>
+        <div class="hero-actions">
+          <a class="btn btn--accent" href="#catalog">Выбрать кофе <span class="arrow">→</span></a>
+          <a class="btn btn--ghost" href="#">Как мы обжариваем</a>
+        </div>
+        <div class="hero-trust">
+          <div><span class="num">12</span><span class="lbl">регионов мира</span></div>
+          <div><span class="num">24ч</span><span class="lbl">от обжарки до отправки</span></div>
+          <div><span class="num">4.9★</span><span class="lbl">2 300+ отзывов</span></div>
+        </div>
+      </div>
+
+      <div class="hero-media">
+        <img class="photo"
+             src="img/hero.jpg"
+             alt="Свежеобжаренные кофейные зёрна крупным планом" />
+        <div class="chip">
+          <span class="dot">✶</span>
+          <div>
+            <b>Specialty grade</b>
+            <span>SCA 84+ баллов</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ КАТАЛОГ ============ -->
+  <section class="catalog" id="catalog">
+    <div class="wrap">
+      <div class="cat-head">
+        <div>
+          <p class="eyebrow">Свежая обжарка</p>
+          <h2>Популярные сорта</h2>
+          <p>Зерно в зёрнах: каждый сорт — со своим характером, от ягодной кислинки до тёмного шоколада.</p>
+        </div>
+        <a class="btn btn--ghost" href="#">Весь каталог <span class="arrow">→</span></a>
+      </div>
+
+      <div class="grid" id="grid">
+        <!-- карточки рендерятся скриптом ниже -->
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>© 2026 Roast &amp; Co — крафтовая обжарка</span>
+      <span>Свёрстано вручную на HTML / CSS</span>
+    </div>
+  </footer>
+
+  <script>
+    // Данные товаров — выносим в массив, чтобы вёрстка карточки была одна и консистентная
+    const products = [
+      { origin: "Эфиопия", name: "Иргачефф", roast: "Светлая обжарка", notes: ["Жасмин", "Лимон", "Чай"], price: 890, img: "img/ethiopia.jpg", badge: "Хит" },
+      { origin: "Колумбия", name: "Супремо", roast: "Средняя обжарка", notes: ["Карамель", "Орех"], price: 760, img: "img/colombia.jpg" },
+      { origin: "Бразилия", name: "Сантос", roast: "Тёмная обжарка", notes: ["Шоколад", "Орех"], price: 690, img: "img/brazil.jpg" },
+      { origin: "Кения", name: "AA Ньери", roast: "Средняя обжарка", notes: ["Чёрная смородина", "Цитрус"], price: 940, img: "img/kenya.jpg", badge: "Новинка" },
+      { origin: "Гватемала", name: "Антигуа", roast: "Средняя обжарка", notes: ["Какао", "Специи"], price: 820, img: "img/guatemala.jpg" },
+      { origin: "Коста-Рика", name: "Тарразу", roast: "Светлая обжарка", notes: ["Мёд", "Красное яблоко"], price: 880, img: "img/costarica.jpg" },
+    ];
+
+    const fmt = (n) => n.toLocaleString("ru-RU") + " ₽";
+    const grid = document.getElementById("grid");
+
+    grid.innerHTML = products.map(p => `
+      <article class="card">
+        <div class="card-media">
+          ${p.badge ? `<span class="badge">${p.badge}</span>` : ""}
+          <img src="${p.img}" alt="${p.name} — кофе из региона ${p.origin}, ${p.roast.toLowerCase()}" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <span class="origin">${p.origin}</span>
+          <h3>${p.name}</h3>
+          <p class="desc">${p.roast}</p>
+          <div class="notes">${p.notes.map(n => `<span class="tag">${n}</span>`).join("")}</div>
+          <div class="card-foot">
+            <span class="price">${fmt(p.price)} <span>/ 250 г</span></span>
+            <button class="add" type="button">В корзину</button>
+          </div>
+        </div>
+      </article>
+    `).join("");
+
+    // Лёгкая обратная связь при добавлении — внимание к состояниям
+    let cart = 0;
+    const cartCount = document.getElementById("cartCount");
+    const cartBtn = document.querySelector(".cart");
+    grid.addEventListener("click", (e) => {
+      const btn = e.target.closest(".add");
+      if (!btn || btn.classList.contains("added")) return;
+      cart++; cartCount.textContent = cart;
+      // анимация счётчика в шапке
+      cartBtn.classList.add("bump");
+      setTimeout(() => cartBtn.classList.remove("bump"), 250);
+      const original = btn.textContent;
+      btn.textContent = "Добавлено ✓"; btn.classList.add("added");
+      setTimeout(() => { btn.textContent = original; btn.classList.remove("added"); }, 1400);
+    });
+  </script>
+</body>
+</html>
